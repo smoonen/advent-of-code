@@ -1,6 +1,4 @@
-bin
-lib
-include
+.venv
 share
 pyvenv.cfg
 *~
