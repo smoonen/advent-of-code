@@ -13,7 +13,9 @@ print(result)
 # Each move to a subsequent letter is a -1 on the assumed +6 jump that the first occurrence of the letter assumes.
 # This is true also if a letter is absent; its 0 should become an extra -1 on the first jump for the next letter.
 # Thus we have a net delta of -5 as we walk through the six letters (i.e., no deduction for 'r').
-result2 = sum([sum([6 for inst in program if inst == c]) for c in 'roygbv']) - 5
+#
+# The calculation is not dependent on the order of the letters, but the execution is.
+result2 = sum([sum([6 for inst in program if inst == c]) for c in 'rvbgyo']) - 5
 
 print(result2)
 
