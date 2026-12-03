@@ -20,10 +20,9 @@ for x1 in range(len(matrix)) :
     # We do build one clip into the loop conditions - note that the second point cannot fall into the last row so we pullback dx from that.
     # (Note: if we were focused only on part 1, we would simply fix dx = 0 or remove the variable altogether.)
     for dx in range(len(matrix) - x1 - 1) :
-      if y1 - dx < 0 : continue                   # Fourth corner would be to the "left" of the forest
+      if y1 - dx < 0 : break                    # Fourth corner would be to the "left" of the forest
       for dy in range(1, len(matrix[0]) - y1) :
-        if x1 + dx + dy >= len(matrix) : continue # Third corner would be "below" the forest
-        if y1 + dy - dx < 0 : continue            # Third corner would be to the "left" of the forest
+        if x1 + dx + dy >= len(matrix) : break  # Third corner would be "below" the forest
 
         # Test all four corners for trees
         if matrix[x1+dx][y1+dy] == '#' and matrix[x1+dx+dy][y1+dy-dx] == '#' and matrix[x1+dy][y1-dx] == '#' :
